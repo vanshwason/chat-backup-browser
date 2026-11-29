@@ -334,7 +334,10 @@ async function moveWindowKeepingAnchor(start: number, end: number) {
 		const newOffset =
 			anchor.getBoundingClientRect().top -
 			chatContainer.getBoundingClientRect().top;
-		chatContainer.scrollTop += newOffset - anchorOffset;
+		// Any scrollTop write, even of the same value, stops an iPhone's momentum
+		// scroll and can throw the view elsewhere: write only when something moved
+		const shift = newOffset - anchorOffset;
+		if (Math.abs(shift) >= 1) chatContainer.scrollTop += shift;
 	}
 	isLoadingMore = false;
 }
@@ -349,8 +352,42 @@ function loadOlderMessages() {
 function loadNewerMessages() {
 	if (!renderedItems.hasNewer) return;
 	const end = Math.min(totalFlatItemsCount, windowEnd + WINDOW_STEP);
-	const start = Math.max(windowStart, end - WINDOW_MAX);
+	// Only add below while scrolling: dropping messages above would need a
+	// scroll correction mid-swipe, which makes iPhones jump. The extra ones are
+	// trimmed once scrolling stops (trimAfterScroll), or here if far too many.
+	const start = Math.max(windowStart, end - WINDOW_MAX * 2);
 	void moveWindowKeepingAnchor(start, end);
+}
+
+/** Drops messages far above the view once scrolling has stopped. */
+let trimRetry: ReturnType<typeof setTimeout> | null = null;
+function trimAfterScroll() {
+	if (trimRetry) clearTimeout(trimRetry);
+	trimRetry = null;
+	if (isLoadingMore || isNavigationScroll) {
+		// A load is still settling: try again shortly
+		trimRetry = setTimeout(trimAfterScroll, 250);
+		return;
+	}
+	if (!chatContainer || windowEnd - windowStart <= WINDOW_MAX) return;
+	// Never drop what's on screen: keep a margin above the first visible message
+	const top = chatContainer.getBoundingClientRect().top;
+	const items = renderedItems.items;
+	let firstVisible = items.length;
+	for (let i = 0; i < items.length; i++) {
+		const item = items[i];
+		if (item.type !== 'message') continue;
+		const el = messageRefs.get(item.message.id);
+		if (el && el.getBoundingClientRect().bottom > top) {
+			firstVisible = i;
+			break;
+		}
+	}
+	const start = Math.min(
+		windowEnd - WINDOW_MAX,
+		windowStart + firstVisible - JUMP_CONTEXT,
+	);
+	if (start > windowStart) void moveWindowKeepingAnchor(start, windowEnd);
 }
 
 /** Re-centers the window on a flat item index if it isn't rendered yet. */
@@ -706,10 +743,16 @@ function handleMessageListKeydown(event: KeyboardEvent) {
 
 // Media in bubbles waits while the chat is flung (see createFlingDetector)
 const fling = createFlingDetector(() => chatContainer);
-onDestroy(() => fling.stop());
+onDestroy(() => {
+	fling.stop();
+	if (trimRetry) clearTimeout(trimRetry);
+});
 
 function handleScroll() {
 	fling.onScroll();
+	// Trim once scrolling has paused; Safari doesn't reliably fire scrollend
+	if (trimRetry) clearTimeout(trimRetry);
+	trimRetry = setTimeout(trimAfterScroll, 250);
 	if (!isNavigationScroll && persistentHighlightId && !pendingHighlightId) {
 		persistentHighlightId = null;
 	}
