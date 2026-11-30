@@ -89,7 +89,7 @@ your own devices. The server only listens on your computer itself
 
 ```
 Phone (Safari/Chrome) ──Tailscale (encrypted, private)──► your computer
-                                                         tailscale serve → 127.0.0.1:8190
+                                                         tailscale serve :8190 → 127.0.0.1:8190
                                                          server/wa-server.mjs
                                                          Documents\WA\*.zip
 ```
@@ -138,8 +138,11 @@ Later starts reuse the unpacked files.
 2. On the computer, publish the server to your private network:
 
    ```bash
-   tailscale serve --bg 8190
+   tailscale serve --bg --https=8190 http://127.0.0.1:8190
    ```
+
+   This gives the app its own port (`:8190`), so another app you share
+   with `tailscale serve` can't take over its address.
 
 3. Find the address:
 
@@ -147,12 +150,12 @@ Later starts reuse the unpacked files.
    tailscale serve status
    ```
 
-   It looks like `https://<computer-name>.<tailnet>.ts.net`.
+   It looks like `https://<computer-name>.<tailnet>.ts.net:8190`.
 
 ### 3.5 Open it on your phone
 
 1. Make sure **Tailscale is switched on** in the phone's Tailscale app.
-2. Open the `https://….ts.net` address in Safari or Chrome.
+2. Open the `https://….ts.net:8190` address in Safari or Chrome.
 3. Optional: **Share → Add to Home Screen** to use it like an app.
 
 The first time you open each chat, it asks **"Which one is you?"** so your
