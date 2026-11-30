@@ -161,6 +161,24 @@ Later starts reuse the unpacked files.
 The first time you open each chat, it asks **"Which one is you?"** so your
 messages appear on the right. Your answer is remembered on that phone.
 
+### 3.6 Lock it with a PIN (recommended)
+
+Anyone on your tailnet who finds the port could otherwise open your chats.
+Set a digit PIN on the computer:
+
+```bash
+npm run server:pin
+```
+
+Restart the server (or sign out and back in), then open the address on the
+phone and enter the PIN once. The phone stays logged in for 90 days. After 5
+wrong tries the PIN form makes you wait, longer after each miss. Setting a new
+PIN logs every phone out. To remove the PIN:
+`npm run server:pin -- --clear-pin`.
+
+A Home Screen app keeps its own login, separate from Safari, so you enter the
+PIN once more inside it.
+
 ### Adding or updating chats
 
 - **Add:** copy the new export `.zip` into `Documents\WA`, then reload the page

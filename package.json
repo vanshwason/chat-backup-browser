@@ -50,6 +50,7 @@
 		"machine-translate": "inlang machine translate --project project.inlang",
 		"test": "svelte-kit sync && vitest run",
 		"test:server": "node scripts/test-phone-server.mjs",
+		"server:pin": "node server/wa-server.mjs --set-pin",
 		"test:global-search:unit": "vitest run --config vitest.global-search.config.ts",
 		"test:global-search:privacy": "playwright test --config playwright.global-search.config.ts",
 		"test:global-search:e2e-port-collision": "tsx scripts/test-global-search-e2e-port-collision.ts",
