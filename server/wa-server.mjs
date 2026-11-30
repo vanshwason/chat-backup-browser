@@ -281,8 +281,14 @@ async function loadAuth() {
 	try {
 		auth = JSON.parse(await fs.readFile(AUTH_FILE, 'utf8'));
 		auth.sessions ??= {};
-	} catch {
-		auth = null;
+	} catch (err) {
+		if (err.code === 'ENOENT') {
+			auth = null;
+			return;
+		}
+		// Fail closed: a PIN file we can't read must not leave the chats open
+		log(`can't read PIN file ${AUTH_FILE}:`, err.message);
+		process.exit(1);
 	}
 }
 
