@@ -383,12 +383,13 @@ function readBody(req, limit = 1024) {
 }
 
 async function handleLogin(req, res) {
+	const pin = new URLSearchParams(await readBody(req)).get('pin') || '';
+	// No await from here until the try is counted, or parallel logins slip past the lock
 	const now = Date.now();
 	if (now < lockedUntil) {
 		const wait = Math.ceil((lockedUntil - now) / 1000);
 		return loginPage(res, 429, `Too many tries. Wait ${wait} s.`);
 	}
-	const pin = new URLSearchParams(await readBody(req)).get('pin') || '';
 	if (!/^\d{4,12}$/.test(pin) || !pinMatches(pin)) {
 		failures++;
 		if (failures >= MAX_FREE_TRIES) {

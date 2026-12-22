@@ -184,7 +184,35 @@ try {
 	});
 	check('made-up cookie is refused', forged.status === 401);
 
-	for (let i = 0; i < 5; i++) await login('1111');
+	// Open every login first and send the PINs together, so none may slip past the lockout
+	const pending = Array.from({ length: 20 }, () => {
+		const req = http.request(`${BASE}/login`, {
+			method: 'POST',
+			agent: false,
+			headers: {
+				'Content-Type': 'application/x-www-form-urlencoded',
+				'Content-Length': 8,
+			},
+		});
+		const status = new Promise((resolve, reject) => {
+			req.on('error', reject);
+			req.on('response', (res) => {
+				res.resume();
+				resolve(res.statusCode);
+			});
+		});
+		req.flushHeaders();
+		return { req, status };
+	});
+	await new Promise((r) => setTimeout(r, 1000));
+	for (const { req } of pending) req.end('pin=1111');
+	const statuses = await Promise.all(pending.map((p) => p.status));
+	const tried = statuses.filter((s) => s === 401).length;
+	check(
+		'simultaneous logins get no extra guesses',
+		tried === 5 && statuses.filter((s) => s === 429).length === 15,
+		`${tried} of 20 tried`,
+	);
 	const lockedOut = await login(TEST_PIN);
 	check('after 5 wrong tries even the right PIN waits', lockedOut.status === 429);
 } catch (err) {
