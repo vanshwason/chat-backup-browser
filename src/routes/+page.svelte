@@ -1383,6 +1383,14 @@ function handleGlobalSearchReselectSource(_archiveId: string) {
 										}}
 									>{m.welcome_source()}</a>
 								</p>
+								{#if !isElectron}
+									<p>
+										<a
+											href="https://vanshwason.github.io/chat-backup-browser/open-whatsapp-chat-export/"
+											class="underline hover:text-gray-600 dark:hover:text-gray-300"
+										>{m.welcome_guide()}</a>
+									</p>
+								{/if}
 							</footer>
 						</div>
 					</section>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to open a WhatsApp chat export (.zip) on PC, Mac or phone</title>
+<meta name="description" content="Export a chat from WhatsApp on Android or iPhone, then open the .zip and read it like a chat, with photos, videos and voice notes. Free, and nothing is uploaded.">
+<link rel="canonical" href="https://vanshwason.github.io/chat-backup-browser/open-whatsapp-chat-export/">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<meta name="theme-color" content="#075e54">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to open a WhatsApp chat export (.zip) on PC, Mac or phone">
+<meta property="og:description" content="Export a chat, open the .zip and read it like a chat, with photos, videos and voice notes. Free, and nothing is uploaded.">
+<meta property="og:url" content="https://vanshwason.github.io/chat-backup-browser/open-whatsapp-chat-export/">
+<meta property="og:image" content="https://vanshwason.github.io/chat-backup-browser/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1f2937;--soft:#4b5563;--line:#d1d5db;--link:#0b6b5d}
+@media (prefers-color-scheme:dark){:root{--bg:#111827;--fg:#e5e7eb;--soft:#9ca3af;--line:#374151;--link:#5eead4}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,footer{max-width:720px;margin:0 auto;padding:32px 20px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.2;margin:0 0 16px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 8px}
+h3{font-size:18px;margin:24px 0 4px}
+p{margin:0 0 14px}li{margin:6px 0}
+a{color:var(--link)}
+img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.button{display:inline-block;background:#075e54;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600}
+code{font-size:.92em}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>How to open a WhatsApp chat export</h1>
+<p>When you export a chat, WhatsApp gives you a <code>.zip</code> with a plain text file and a pile of loose photos, videos and voice notes. Chat Backup Browser puts them back together, so you can read the export like a normal chat. It is free, and your files stay on your device.</p>
+<p><a class="button" href="../">Open a chat export</a></p>
+<img src="../screenshot.png" width="1280" height="800" alt="An exported WhatsApp chat with a photo, open in Chat Backup Browser">
+
+<h2>1. Export the chat from WhatsApp</h2>
+<h3>On Android</h3>
+<ol>
+<li>Open the chat.</li>
+<li>Tap <b>⋮</b>, then <b>More</b>, then <b>Export chat</b>.</li>
+<li>Choose <b>Include media</b> to keep photos, videos and voice notes.</li>
+<li>Save the file, or send it to your computer.</li>
+</ol>
+<h3>On iPhone</h3>
+<ol>
+<li>Open the chat and tap the name at the top.</li>
+<li>Scroll down and tap <b>Export Chat</b>.</li>
+<li>Choose <b>Attach Media</b>.</li>
+<li>Tap <b>Save to Files</b>, or AirDrop it to your Mac.</li>
+</ol>
+<p>WhatsApp limits how much one export can hold, so the oldest messages of a very long chat may be missing. No viewer can bring those back.</p>
+
+<h2>2. Open the .zip</h2>
+<h3>In your browser, on a PC, Mac or phone</h3>
+<ol>
+<li>Go to <a href="../">Chat Backup Browser</a>.</li>
+<li>Drop the <code>.zip</code> on the page, or tap to choose it. Don't unzip it first.</li>
+<li>Pick which person is you, so your messages sit on the right.</li>
+</ol>
+<h3>With the desktop app</h3>
+<p>The <a href="https://github.com/vanshwason/chat-backup-browser/releases/latest">Windows, macOS and Linux app</a> does the same, and it reopens your chats the next time you start it.</p>
+
+<h2>What you can do with an exported chat</h2>
+<ul>
+<li>Search inside one chat, or across all the chats you opened.</li>
+<li>Browse every photo, video and document by date, and save many at once.</li>
+<li>See who writes most, at what times, and how much media each person sent.</li>
+<li>Bookmark messages and add notes.</li>
+<li>Turn voice notes into text on your own device.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>Are my chats uploaded anywhere?</h3>
+<p>No. The page reads the file on your device, and there are no accounts, ads or tracking. The code is <a href="https://github.com/vanshwason/chat-backup-browser">open source</a>, so anyone can check. If you turn voice notes into text, the app downloads a speech model once, and the audio still stays with you.</p>
+<h3>Can it open msgstore.db.crypt15, Google Drive or iCloud backups?</h3>
+<p>No. Those are full backups that only WhatsApp can restore. This app reads the <code>.zip</code> you get from <b>Export chat</b>.</p>
+<h3>Can I put an exported chat back into WhatsApp?</h3>
+<p>No. WhatsApp has no way to import an exported chat. You can read, search and keep it here.</p>
+<h3>My export is a .txt file, not a .zip. What now?</h3>
+<p>That happens when you export without media. Put the <code>.txt</code> in a <code>.zip</code> (on Windows: right-click, then <b>Compress to</b>, then <b>ZIP File</b>) and open that.</p>
+<h3>Does it cope with very large chats?</h3>
+<p>Yes. It is built for chats with tens of thousands of messages and thousands of photos. A very large export can take a few seconds to open.</p>
+</main>
+<footer>
+<p>Chat Backup Browser is not affiliated with, endorsed or sponsored by WhatsApp or Meta. It is based on <a href="https://github.com/rodrigogs/whats-reader">whats-reader</a> by Rodrigo Gomes da Silva.</p>
+</footer>
+</body>
+</html>

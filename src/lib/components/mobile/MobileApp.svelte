@@ -531,8 +531,21 @@ const bookmarkCount = $derived(
 			{#if chats.length === 0 && loadingChats.length === 0}
 				<div class="px-8 py-16 text-center text-gray-500 dark:text-[#8696A0]">
 					<Icon name="chat" size="2xl" class="mx-auto mb-4 opacity-50" />
-					<p class="font-semibold text-gray-700 dark:text-[#E9EDEF]">{m.mobile_no_chats()}</p>
-					<p class="mt-2 text-sm">{m.mobile_no_chats_hint()}</p>
+					{#if isRemoteLibrary}
+						<p class="font-semibold text-gray-700 dark:text-[#E9EDEF]">{m.mobile_no_chats()}</p>
+						<p class="mt-2 text-sm">{m.mobile_no_chats_hint()}</p>
+					{:else}
+						<!-- Public website: search engines index this phone layout -->
+						<h2 class="font-semibold text-gray-700 dark:text-[#E9EDEF]">{m.app_title()}</h2>
+						<p class="mt-2 text-sm">{m.welcome_tagline()}</p>
+						<p class="mt-2 text-sm">{m.dropzone_formats()}</p>
+						<p class="mt-2 text-sm">{m.welcome_feature_private_desc()}</p>
+						<a
+							href="https://vanshwason.github.io/chat-backup-browser/open-whatsapp-chat-export/"
+							class="mt-6 inline-block text-sm underline"
+						>{m.welcome_guide()}</a>
+						<p class="mt-6 text-xs">{m.welcome_disclaimer()}</p>
+					{/if}
 				</div>
 			{/if}
 

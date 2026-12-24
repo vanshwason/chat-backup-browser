@@ -5,8 +5,14 @@
 </p>
 
 <p align="center">
-  <b>Browse your WhatsApp chat exports offline, on your computer and on your phone.</b><br/>
-  Fast with huge chats. Nothing leaves your devices.
+  <b>Free, open source viewer for WhatsApp chat exports (.zip), on your computer and on your phone.</b><br/>
+  Works offline and stays fast with huge chats. Nothing leaves your devices.
+</p>
+
+<p align="center">
+  <a href="https://vanshwason.github.io/chat-backup-browser/"><b>Open it in your browser</b></a> ·
+  <a href="https://github.com/vanshwason/chat-backup-browser/releases/latest"><b>Download for Windows, macOS or Linux</b></a> ·
+  <a href="https://vanshwason.github.io/chat-backup-browser/open-whatsapp-chat-export/"><b>Guide</b></a>
 </p>
 
 <p align="center">
@@ -19,6 +25,10 @@
 > [whats-reader](https://github.com/rodrigogs/whats-reader) by Rodrigo Gomes da Silva. See [NOTICE.md](NOTICE.md).
 
 ---
+
+<p align="center">
+  <img src="static/screenshot.png" width="800" alt="An exported WhatsApp chat with a photo, open in Chat Backup Browser" />
+</p>
 
 ## What it does
 
@@ -66,6 +76,20 @@ You need [Node.js](https://nodejs.org/) 22.12 or newer (24 recommended).
 **iPhone:** open the chat → tap the name at the top → **Export Chat** → **Attach Media**.
 
 Save the `.zip` to your computer. Big chats can take a few minutes to export.
+
+## Common questions
+
+**How do I open a WhatsApp chat export on a PC or Mac?** Open the
+[web version](https://vanshwason.github.io/chat-backup-browser/) or install the desktop app, then drop
+the `.zip` on it. You don't need to unzip it. The
+[full guide](https://vanshwason.github.io/chat-backup-browser/open-whatsapp-chat-export/) has every step.
+
+**Can it open `msgstore.db.crypt15`, Google Drive or iCloud backups?** No. Those
+are encrypted backups that only WhatsApp restores. This app reads the `.zip` you
+get from "Export chat".
+
+**Can I put an exported chat back into WhatsApp?** No, WhatsApp has no import for
+exported chats. You can read, search and keep them here.
 
 ## Privacy
 

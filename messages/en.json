@@ -164,6 +164,7 @@
   "welcome_disclaimer": "Not affiliated with, endorsed or sponsored by WhatsApp or Meta.",
   "welcome_credit": "Built on whats-reader by Rodrigo Gomes da Silva",
   "welcome_source": "Source code (AGPL-3.0)",
+  "welcome_guide": "Guide: how to open a WhatsApp chat export",
   "export_instructions_title": "How to export your WhatsApp chat",
   "export_step_1": "Open WhatsApp on your phone",
   "export_step_2": "Go to the chat you want to export",

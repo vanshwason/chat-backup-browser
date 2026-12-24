@@ -1,7 +1,7 @@
 {
   "name": "Chat Backup Browser",
   "short_name": "Chat Backup",
-  "description": "Browse your WhatsApp chat exports offline on desktop and phone: media, search, stats and bookmarks. 100% private. Not affiliated with WhatsApp or Meta.",
+  "description": "Open a WhatsApp chat export (.zip) and read it like a chat, with photos, videos and voice notes. Free, open source and offline: nothing is uploaded. Not affiliated with WhatsApp or Meta.",
   "icons": [
     {
       "src": "web-app-manifest-192x192.png",
