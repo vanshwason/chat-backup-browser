@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <b>Free, open source viewer for WhatsApp chat exports (.zip), on your computer and on your phone.</b><br/>
+  <b>Free, open source chat browser for WhatsApp backups: open an exported chat (.zip) on your computer or phone.</b><br/>
   Works offline and stays fast with huge chats. Nothing leaves your devices.
 </p>
 
@@ -78,6 +78,10 @@ You need [Node.js](https://nodejs.org/) 22.12 or newer (24 recommended).
 Save the `.zip` to your computer. Big chats can take a few minutes to export.
 
 ## Common questions
+
+**Is this a WhatsApp backup browser, a chat viewer or a chat reader?** All of
+those. People use different names for the same job: opening a chat you saved from
+WhatsApp and reading it on another device.
 
 **How do I open a WhatsApp chat export on a PC or Mac?** Open the
 [web version](https://vanshwason.github.io/chat-backup-browser/) or install the desktop app, then drop
