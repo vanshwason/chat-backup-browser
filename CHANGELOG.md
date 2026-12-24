@@ -1,3 +1,19 @@
+# [1.3.0](https://github.com/vanshwason/chat-backup-browser/compare/v1.2.1...v1.3.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **chat:** stop the view jumping while scrolling down on iPhone ([9a6b520](https://github.com/vanshwason/chat-backup-browser/commit/9a6b520b847f02aefdd9f38a5382f6b7e28a09f8))
+* **mobile:** keep the iPhone app below the status bar so its blur no longer covers headers ([24e0abd](https://github.com/vanshwason/chat-backup-browser/commit/24e0abd3ba26761ea5286d08c48755b3a79f8e30))
+* **server:** refuse to start when the PIN file can't be read ([bbf8da8](https://github.com/vanshwason/chat-backup-browser/commit/bbf8da8e7786a6ed7880a020e3e2cff76fbfd293))
+* **server:** stop parallel logins from bypassing the PIN lockout ([f0f146a](https://github.com/vanshwason/chat-backup-browser/commit/f0f146a404be48e0ad6286b1afc549862276d10d))
+
+
+### Features
+
+* **server:** lock the phone app with a digit PIN ([9d0a219](https://github.com/vanshwason/chat-backup-browser/commit/9d0a219018049a3e5d3b6e25aca5a0e84fe45f8b))
+* **web:** make the website and README easier to find in search ([48eb2b6](https://github.com/vanshwason/chat-backup-browser/commit/48eb2b6b0f7d1621d5b9ec381540e501ed174c63))
+
 ## [1.2.1](https://github.com/vanshwason/chat-backup-browser/compare/v1.2.0...v1.2.1) (2026-11-27)
 
 
